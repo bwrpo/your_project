@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Верификация</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 20px auto;
+        }
+        .captcha-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        img {
+            max-width: 100%;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        input {
+            padding: 12px 15px;
+            font-size: 18px;
+            width: 200px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        button {
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #3a5bf5;
+        }
+        .instruction {
+            color: #555;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Подтвердите, что вы не робот</h1>
+        
+        <div class="instruction">
+            Введите порядковый номер изображений слева направо
+        </div>
+        
+        <div class="captcha-box">
+            <img src="{{ url_for('static', filename='captcha.png') }}" alt="CAPTCHA">
+        </div>
+        
+        <form method="POST">
+            <input type="text" name="sequence" 
+                   placeholder="Например: 1234" 
+                   maxlength="4" 
+                   pattern="[1-4]{4}"
+                   required>
+            <button type="submit">Проверить</button>
+        </form>
+    </div>
+</body>
+</html>
